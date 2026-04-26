@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metal Casting Management System | WALTON</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f4c81; /* Professional Corporate Blue */
+            --primary-hover: #0a365c;
+            --surface: #ffffff;
+            --background: #f4f7f9;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body { 
+            font-family: 'Inter', system-ui, sans-serif; 
+            background-color: var(--background); 
+            color: var(--text-main); 
+            line-height: 1.6; 
+            display: flex; 
+            flex-direction: column; 
+            min-height: 100vh; 
+        }
+
+        /* Navigation Bar */
+        .navbar { 
+            background: var(--surface); 
+            border-bottom: 1px solid var(--border); 
+            padding: 1rem 5%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            position: sticky; 
+            top: 0; 
+            z-index: 100; 
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05); 
+        }
+        
+        .brand { 
+            font-weight: 700; 
+            font-size: 1.25rem; 
+            color: var(--primary); 
+            display: flex; 
+            align-items: center; 
+            gap: 0.75rem; 
+            text-decoration: none; 
+            letter-spacing: -0.5px;
+        }
+        
+        .nav-links a { 
+            text-decoration: none; 
+            color: var(--text-muted); 
+            font-weight: 500; 
+            font-size: 0.95rem;
+            transition: var(--transition); 
+            display: flex; 
+            align-items: center; 
+            gap: 0.5rem; 
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+        
+        .nav-links a:hover { 
+            color: var(--primary); 
+            background: rgba(15, 76, 129, 0.05);
+        }
+
+        /* Hero Section */
+        .hero { 
+            padding: 5rem 5% 4rem; 
+            text-align: center; 
+            max-width: 800px; 
+            margin: 0 auto; 
+        }
+        
+        .hero h1 { 
+            font-size: clamp(2rem, 5vw, 3rem); 
+            font-weight: 800; 
+            letter-spacing: -0.02em; 
+            margin-bottom: 1rem; 
+            color: #0f172a; 
+            line-height: 1.2; 
+        }
+        
+        .hero p { 
+            font-size: 1.125rem; 
+            color: var(--text-muted); 
+            margin-bottom: 2rem; 
+        }
+
+        /* Application Grid */
+        .grid-container { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+            gap: 2rem; 
+            padding: 0 5% 5rem; 
+            max-width: 1100px; 
+            margin: 0 auto; 
+            width: 100%; 
+            flex-grow: 1; 
+        }
+
+        /* Modern Application Cards */
+        .app-card { 
+            background: var(--surface); 
+            border: 1px solid var(--border); 
+            border-radius: 16px; 
+            padding: 2.5rem; 
+            text-decoration: none; 
+            color: inherit; 
+            transition: var(--transition); 
+            display: flex; 
+            flex-direction: column; 
+            position: relative; 
+            overflow: hidden; 
+        }
+        
+        .app-card::before { 
+            content: ''; 
+            position: absolute; 
+            top: 0; left: 0; 
+            width: 100%; height: 4px; 
+            background: var(--primary); 
+            transform: scaleX(0); 
+            transform-origin: left; 
+            transition: transform 0.4s ease; 
+        }
+        
+        .app-card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 20px 40px -10px rgba(15, 76, 129, 0.1); 
+            border-color: transparent; 
+        }
+        
+        .app-card:hover::before { transform: scaleX(1); }
+        
+        .card-icon { 
+            width: 56px; height: 56px; 
+            border-radius: 14px; 
+            background: rgba(15, 76, 129, 0.08); 
+            color: var(--primary); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 1.5rem; 
+            margin-bottom: 1.5rem; 
+            transition: var(--transition); 
+        }
+        
+        .app-card:hover .card-icon { 
+            background: var(--primary); 
+            color: white; 
+            transform: scale(1.05);
+        }
+        
+        .app-card h2 { 
+            font-size: 1.4rem; 
+            font-weight: 700; 
+            margin-bottom: 0.75rem; 
+            color: #0f172a; 
+        }
+        
+        .app-card p { 
+            color: var(--text-muted); 
+            flex-grow: 1; 
+            margin-bottom: 2rem; 
+            font-size: 0.95rem; 
+        }
+        
+        .card-action { 
+            display: flex; 
+            align-items: center; 
+            gap: 0.5rem; 
+            font-weight: 600; 
+            color: var(--primary); 
+            font-size: 0.95rem; 
+            transition: gap 0.3s ease; 
+        }
+        
+        .app-card:hover .card-action { gap: 0.75rem; }
+
+        /* Footer */
+        footer { 
+            background: var(--surface); 
+            border-top: 1px solid var(--border); 
+            padding: 2rem 5%; 
+            text-align: center; 
+            color: var(--text-muted); 
+            font-size: 0.875rem; 
+            margin-top: auto; 
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero { padding: 3rem 5% 2rem; }
+            .app-card { padding: 2rem; }
+            .navbar { padding: 1rem 5%; }
+            .brand span { display: none; /* Hide text on very small screens, keep icon */ }
+            @media (min-width: 400px) { .brand span { display: inline; } }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="brand">
+            <i class="fas fa-industry"></i>
+            <span>MCP System Portal</span>
+        </a>
+        <div class="nav-links">
+            <a href="about.html"><i class="fas fa-id-badge"></i> Developer Profile</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Metal Casting Plant System</h1>
+        <p>Official trial execution and reporting suite for WALTON Hi-Tech Industries PLC.</p>
+    </section>
+
+    <div class="grid-container">
+        <a href="trial-sheet.html" class="app-card">
+            <div class="card-icon"><i class="fas fa-file-invoice"></i></div>
+            <h2>Trial Sheet</h2>
+            <p>Generate, calculate, and print official trial sheets specifying material types, chemical compositions, and pouring parameters.</p>
+            <div class="card-action">Launch Application <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+        <a href="report-generator.html" class="app-card">
+            <div class="card-icon"><i class="fas fa-file-pdf"></i></div>
+            <h2>Report Generator</h2>
+            <p>Compile comprehensive PDF trial reports, log accepted/rejected metrics, and attach verified photographic evidence.</p>
+            <div class="card-action">Launch Application <i class="fas fa-arrow-right"></i></div>
+        </a>
+    </div>
+
+    <footer>
+        &copy; 2026 Metal Casting Plant, WALTON Hi-Tech Industries PLC. | System UI Portal
+    </footer>
+
+</body>
+</html>

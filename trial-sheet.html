@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trial Sheet - Metal Casting Plant</title>
+    <style>
+        /* ==========================================
+           WEB UI STYLES (Modern & Responsive for Screen)
+           ========================================== */
+        @media screen {
+            body {
+                font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+                font-size: 14px;
+                color: #2c3e50;
+                margin: 0;
+                padding: 40px 20px;
+                background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+                min-height: 100vh;
+            }
+
+            .container {
+                max-width: 900px; margin: auto; background: #ffffff;
+                padding: 40px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            }
+
+            .header { text-align: center; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 2px solid #f0f2f5; }
+            .header h1 { margin: 0; font-size: 24px; color: #1a365d; letter-spacing: 1px; }
+            .header h2 { margin: 8px 0; font-size: 16px; color: #4a5568; }
+            .header h3 { margin: 10px 0; font-size: 18px; color: #2b6cb0; display: inline-block; padding: 4px 15px; background: #ebf8ff; border-radius: 20px; text-decoration: none;}
+
+            .table-responsive {
+                width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                margin-bottom: 20px;
+                border-radius: 8px;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            }
+
+            .info-table, .data-table {
+                width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0;
+                border: 1px solid #e2e8f0; min-width: 750px; 
+            }
+
+            th, td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; word-wrap: break-word; vertical-align: middle;}
+            th:last-child, td:last-child { border-right: none; }
+            tr:last-child td { border-bottom: none; }
+
+            th, .label, .sub-header { background-color: #f7fafc; font-weight: 600; color: #2d3748; text-align: left; }
+            .data-table th { text-align: center; background-color: #edf2f7; color: #1a365d; vertical-align: middle;}
+
+            .clean-input, .clean-select, .clean-textarea {
+                width: 100%; box-sizing: border-box; border: 1px solid #cbd5e0; background: #fff;
+                font-family: inherit; font-size: 14px; padding: 6px 10px; border-radius: 6px;
+                transition: border-color 0.2s ease, box-shadow 0.2s ease; color: #2d3748; outline: none;
+            }
+            .clean-input:focus, .clean-select:focus, .clean-textarea:focus { border-color: #3182ce; box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.15); }
+            .clean-select:disabled { background-color: #edf2f7; color: #4a5568; cursor: not-allowed; }
+            
+            .auto-expand { resize: none; overflow: hidden; min-height: 34px; line-height: 1.4; display: block;}
+
+            .print-btn {
+                display: flex; align-items: center; justify-content: center; width: 220px;
+                margin: 30px auto 0; padding: 14px; background-color: #2b6cb0; color: #fff;
+                font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; border: none;
+                transition: background 0.3s, transform 0.1s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            }
+            .print-btn:hover { background-color: #2c5282; transform: translateY(-2px); }
+            
+            #manualInstructionsWrapper { background: #ebf8ff; padding: 8px; border-radius: 6px; border: 1px solid #bee3f8; }
+            
+            .print-only, .print-only-inline, .print-only-div { display: none !important; }
+
+            @media (max-width: 768px) {
+                body { padding: 15px 10px; }
+                .container { padding: 20px 15px; }
+            }
+        }
+
+        /* Standard Custom Input (Web) */
+        .custom-value-input {
+            background-color: #e0f2fe !important; 
+            color: #000 !important; font-weight: 600;
+        }
+        
+        /* Base wrapper for printed spans (No background by default) */
+        .custom-value-span {
+            display: inline-block;
+            white-space: pre-wrap; 
+            word-break: break-word;
+        }
+
+        /* Explicit class for the Light Blue Background on Print */
+        .custom-text-bg {
+            background-color: #e0f2fe !important; 
+            color: #000 !important; font-weight: 600;
+            padding: 2px 6px; 
+            border-radius: 4px;
+            -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+        }
+
+        .header-dropdown {
+            width: auto; display: inline-block; padding: 2px 5px; font-size: 12px; margin-left: 10px;
+            background-color: #fff; border: 1px solid #ccc; border-radius: 4px; font-weight: bold; color: #000;
+        }
+
+        /* ==========================================
+           PDF / PRINT STYLES (Strict Office Standard)
+           ========================================== */
+        @media print {
+            /* Restored margins to ensure Page 2+ gets correct top/bottom spacing */
+            @page { size: A4 portrait; margin: 15mm 12mm; } 
+            
+            body { 
+                font-family: 'Arial', Helvetica, sans-serif; 
+                font-size: 9pt; 
+                color: #000; 
+                margin: 0; 
+                padding: 0; /* Removed body padding, relying on @page margins now */
+                background: #fff !important; 
+                background-image: none !important; 
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            .container { width: 100%; margin: 0; padding: 0; box-shadow: none; border: none; max-width: none; background: #fff !important; }
+            .print-btn { display: none; }
+            
+            /* Strict Header Formatting */
+            .header { text-align: center; margin-bottom: 15px; padding: 10px; border: 2px solid #000; background-color: #f2f2f2 !important; }
+            .header h2 { font-size: 11pt; margin: 0 0 5px; color: #000; text-transform: uppercase; letter-spacing: 1px; font-weight: bold;}
+            .header h1 { font-size: 18pt; font-family: 'Arial Black', Impact, sans-serif; font-weight: 900; margin: 0; color: #000;}
+            .header h3 { font-size: 12pt; margin: 8px auto 0; padding: 4px 15px; display: inline-block; background-color: #e0e0e0 !important; color: #000 !important; text-transform: uppercase; border: 1px solid #000; font-weight: bold; }
+
+            /* FIXED PAGINATION: Allow main tables to split across pages naturally */
+            .table-responsive { 
+                overflow: visible !important; 
+                margin-bottom: 15px; 
+                border: none; 
+                box-shadow: none;
+            }
+
+            /* Strict Table Formatting */
+            .info-table, .data-table { 
+                width: 100%; table-layout: fixed; border-collapse: collapse; border: 1px solid #000; 
+            }
+            .info-table td, .data-table th, .data-table td { 
+                border: 1px solid #000; padding: 6px; vertical-align: middle; word-wrap: break-word; color: #000;
+            }
+            
+            /* Gray Backgrounds for Headers & Labels */
+            .label, th, .sub-header { 
+                background-color: #f2f2f2 !important; font-weight: bold; color: #000; font-size: 9pt; 
+            }
+            .data-table th { text-align: center; text-transform: uppercase; border-bottom: 2px solid #000; }
+
+            #manualInstructionsWrapper { background: transparent; padding: 0; border: none; }
+
+            /* Flatten Inputs to look like normal text */
+            .clean-input, .clean-textarea, .clean-select { 
+                border: none !important; background: transparent !important; padding: 0 !important; margin: 0 !important; 
+                font-size: 9pt; font-family: 'Arial', sans-serif; color: #000 !important; box-shadow: none !important;
+                outline: none; appearance: none; -webkit-appearance: none; width: 100%; 
+            }
+            
+            .auto-expand { resize: none; overflow: visible; display: block; line-height: 1.3; height: auto !important; }
+
+            .clean-select::-ms-expand { display: none; }
+            input[type="date"]::-webkit-calendar-picker-indicator { display: none; }
+            .clean-select:invalid, .clean-input::placeholder, .clean-textarea::placeholder { color: transparent; }
+            
+            /* Print Display Logic */
+            .hide-on-print { display: none !important; }
+            .print-only { display: table-row !important; }
+            .print-only-inline { display: inline-block !important; font-weight: bold; color: #000; font-size: 9pt; }
+            .print-only-div { display: block !important; }
+
+            .header-dropdown { background: transparent; border: none; font-size: 9pt; color: #000; padding: 0; margin-left: 5px; }
+
+            /* Specific styling for APCC text (No blue background here) */
+            .apcc-print-small { font-size: 8pt !important; white-space: pre-wrap !important; line-height: 1.1; background-color: transparent !important; }
+            .empty-filler { border: none !important; background: transparent !important; pointer-events: none; border-right: 1px solid #000 !important;}
+
+            /* Keep individual rows together, but let the table as a whole split */
+            tr { page-break-inside: avoid; break-inside: avoid; }
+            
+            /* BUT force the Notes wrapper to always stay together (header + text) */
+            #noteTableWrapper { page-break-inside: avoid; margin-top: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h2>Metal Casting Plant</h2>
+            <h1>WALTON Hi-Tech Industries PLC.</h1>
+            <h3>Trial Sheet</h3>
+        </div>
+
+        <div class="table-responsive">
+            <table class="info-table">
+                <colgroup>
+                    <col style="width: 18%;">
+                    <col style="width: 32%;">
+                    <col style="width: 18%;">
+                    <col style="width: 32%;">
+                </colgroup>
+
+                <tr class="print-only">
+                    <td colspan="4" id="printRefTop" style="border: none; border-bottom: 2px solid #000; font-size: 10pt; font-weight: bold; text-align: left; padding: 8px;"></td>
+                </tr>
+
+                <tr>
+                    <td class="label">Trial Name:</td>
+                    <td><textarea id="trialNameInput" class="clean-input auto-expand" rows="1" placeholder="Enter Trial Name" oninput="autoResize(this)"></textarea></td>
+                    <td class="label">Product Name:</td>
+                    <td><textarea id="productNameInput" class="clean-input auto-expand" rows="1" placeholder="Enter Product Name" oninput="autoResize(this)"></textarea></td>
+                </tr>
+
+                <tr>
+                    <td class="label">Trial Required by:</td>
+                    <td>
+                        <select id="reqBySelect" class="clean-select hide-on-print" onchange="toggleReqBy(this)">
+                            <option value="" disabled selected>Select...</option>
+                            <option value="R&I">R&I</option>
+                            <option value="Production">Production</option>
+                            <option value="Process">Process</option>
+                            <option value="QM">QM</option>
+                            <option value="Maintance">Maintance</option>
+                            <option value="Text">Text (Enter Custom)</option>
+                        </select>
+                        <span id="printReqBySpan" class="print-only-inline"></span>
+                        <textarea id="reqByInput" class="clean-input custom-value-input auto-expand hide-on-print" rows="1" style="display: none;" placeholder="Enter custom department..." onblur="checkReqByRevert(this)" oninput="autoResize(this)"></textarea>
+                    </td>
+                    <td class="label">Date:</td>
+                    <td>
+                        <input type="date" id="dateInput" class="clean-input" style="height: 34px;">
+                        <span id="printDateSpan" class="print-only-inline"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label">Trial Type:</td>
+                    <td>
+                        <select id="trialTypeSelect" class="clean-select" required onchange="toggleManualInstructions()">
+                            <option value="" disabled selected>Select Trial Type...</option>
+                            <option value="Auto">Auto</option>
+                            <option value="Manual">Manual</option>
+                        </select>
+                        <span class="print-only-inline print-span-replace"></span>
+                    </td>
+                    <td class="label">Material Type:</td>
+                    <td>
+                        <select id="materialTypeSelect" class="clean-select" required onchange="toggleManualInstructions()">
+                            <option value="" disabled selected>Select Iron Type...</option>
+                            <option value="Grey Cast Iron">Grey Cast Iron</option>
+                            <option value="Ductile Cast Iron">Ductile Cast Iron</option>
+                        </select>
+                        <span class="print-only-inline print-span-replace"></span>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="table-responsive">
+            <table class="data-table">
+                <colgroup>
+                    <col style="width: 13%;">
+                    <col style="width: 20%;">
+                    <col style="width: 13%;">
+                    <col style="width: 20%;">
+                    <col style="width: 14%;">
+                    <col style="width: 20%;">
+                </colgroup>
+                <tr>
+                    <th colspan="2">Chemical Composition</th>
+                    <th colspan="2">Thermal Analysis</th>
+                    <th colspan="2">Pouring Parameter</th>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">%C</td><td class="apcc-cell"></td>
+                    <td style="font-weight: bold;">LET</td><td class="apcc-cell"></td>
+                    <td style="font-weight: bold;">Pouring Type</td>
+                    <td>
+                        <select class="clean-select" required>
+                            <option value="" disabled selected>Select...</option>
+                            <option value="Auto">Auto</option>
+                            <option value="Manual">Manual</option>
+                        </select>
+                        <span class="print-only-inline print-span-replace"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">%Si</td><td class="apcc-cell"></td>
+                    <td style="font-weight: bold;">R</td><td class="apcc-cell"></td>
+                    <td style="font-weight: bold;">Pouring Temp.</td><td class="apcc-cell"></td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">%Cu</td><td class="apcc-cell"></td>
+                    <td style="font-weight: bold;">CEL</td><td class="apcc-cell"></td>
+                    <td style="font-weight: bold;">Pouring Time</td><td class="apcc-cell"></td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">%Mn</td><td class="apcc-cell"></td>
+                    <td colspan="2" class="sub-header" style="text-align: center;">Molding Sand</td>
+                    <td style="font-weight: bold;">Pouring Position</td><td class="apcc-cell"></td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">%Ti</td><td class="apcc-cell"></td>
+                    <td style="font-weight: bold;">Moisture (%)</td><td class="apcc-cell"></td>
+                    <td style="font-weight: bold;">Inoculation rate (gm/s)</td><td class="apcc-cell"></td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">%Cr</td><td class="apcc-cell"></td>
+                    <td style="font-weight: bold;">GCS (N/cm²)</td><td class="apcc-cell" colspan="3"></td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">%Al</td><td class="apcc-cell" colspan="5"></td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">%P</td><td class="apcc-cell" colspan="5"></td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">%Mg</td><td class="apcc-cell" colspan="5"></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="table-responsive">
+            <table class="data-table">
+                <colgroup>
+                    <col style="width: 25%;">
+                    <col style="width: 25%;">
+                    <col style="width: 25%;">
+                    <col style="width: 25%;">
+                </colgroup>
+                <tr>
+                    <th id="meltshopTh" colspan="2">
+                        Meltshop 
+                        <select class="header-dropdown">
+                            <option value="Running Condition" selected>Running Condition</option>
+                            <option value="With Purchase Scrap">With Purchase Scrap</option>
+                            <option value="Without Purchase Scrap">Without Purchase Scrap</option>
+                        </select>
+                        <span class="print-only-inline print-span-replace" style="margin-left: 5px;"></span>
+                    </th>
+                    <th id="manualTh" colspan="2" style="vertical-align: middle;">
+                        <div id="manualInstructionsWrapper" style="display: none;">
+                            <strong>Instructions for Manual Ductile Production:</strong><br>
+                            <select id="manualInstSelect" class="clean-select" style="margin-top: 5px; font-weight: bold;" onchange="handleManualInstChange()">
+                                <option value="APCC" selected>APCC</option>
+                                <option value="Manual">Manual instruction</option>
+                            </select>
+                            <span class="print-only-inline print-span-replace" style="margin-top: 5px;"></span>
+                        </div>
+                    </th>
+                </tr>
+                
+                <tr>
+                    <td style="font-weight: bold;">Foundry Return</td>
+                    <td class="apcc-cell expand-value"></td>
+                    <td class="manual-label sub-header" colspan="2" style="text-align: center; font-weight: bold; text-transform: uppercase;">Mg TREATMENT</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">High Mn Ms Scrap</td>
+                    <td class="apcc-cell expand-value"></td>
+                    <td class="manual-label" style="font-weight: bold;">Melt Quantity</td>
+                    <td class="apcc-cell manual-value" data-group="ladle"></td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">Low Mn Ms Scrap</td>
+                    <td class="apcc-cell expand-value"></td>
+                    <td class="manual-label" style="font-weight: bold;">Ladle Quantity</td>
+                    <td class="apcc-cell manual-value" data-group="ladle"></td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">Silicon Carbide</td>
+                    <td class="apcc-cell expand-value"></td>
+                    <td class="manual-label" style="font-weight: bold;">Ladle Inoculant</td>
+                    <td class="apcc-cell manual-value" data-group="ladle"></td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">Preseed Preconditioning</td>
+                    <td class="apcc-cell expand-value"></td>
+                    <td class="manual-label" style="font-weight: bold;">Covering</td>
+                    <td class="apcc-cell manual-value" data-group="ladle"></td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">Copper</td>
+                    <td class="apcc-cell expand-value"></td>
+                    <td class="manual-label" style="font-weight: bold;">Lammet</td>
+                    <td class="apcc-cell manual-value" data-group="ladle"></td>
+                </tr>
+                <tr id="extraLadleRow" style="display: none;">
+                    <td colspan="2" class="empty-filler"></td>
+                    <td class="manual-label" style="font-weight: bold; border-left: 1px solid #000 !important;">Tapping Temp. (Ladle)</td>
+                    <td class="apcc-cell manual-value" data-group="ladle"></td>
+                </tr>
+                
+                <tr>
+                    <td style="font-weight: bold;">Carburizer (additives)</td>
+                    <td class="apcc-cell" colspan="3"></td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">Ferro silicon (additives)</td>
+                    <td class="apcc-cell" colspan="3"></td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">Ferro Manganese(additives)</td>
+                    <td class="apcc-cell" colspan="3"></td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">Ferrogen (Cold Start / Cont. heat)</td>
+                    <td class="apcc-cell" colspan="3"></td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">Tapping Temp. (Meltshop)</td>
+                    <td class="apcc-cell" colspan="3"></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="table-responsive" id="noteTableWrapper">
+            <table class="data-table" id="noteTable" style="margin-bottom: 0;">
+                <colgroup><col style="width: 100%;"></colgroup>
+                <tr>
+                    <th style="text-align: left; padding-left: 15px;">Note / Additional Comments</th>
+                </tr>
+                <tr>
+                    <td style="padding: 10px;">
+                        <textarea id="noteTextarea" class="clean-textarea auto-expand hide-on-print" placeholder="Add additional information like number of mold, melt quantity or any process modification" style="min-height: 60px; width: 100%; padding: 5px;" oninput="autoResize(this)"></textarea>
+                        <div id="printNoteContent" class="print-only-div" style="white-space: pre-wrap; font-family: 'Arial', sans-serif; font-size: 9pt; padding: 2px;"></div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+    </div>
+
+    <button class="print-btn" onclick="window.print()">🖨️ Print / Save as Official PDF</button>
+
+    <script>
+        function autoResize(element) {
+            element.style.height = 'auto'; 
+            element.style.height = element.scrollHeight + 'px'; 
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const apccCells = document.querySelectorAll('.apcc-cell');
+            
+            const apccHTML = `
+                <select class="clean-select" required onchange="toggleApcc(this)">
+                    <option value="APCC" selected>APCC</option>
+                    <option value="Value">Value / Text</option>
+                </select>
+                <textarea class="clean-input custom-value-input auto-expand hide-on-print" rows="1" placeholder="Enter custom value..." style="display: none;" onblur="checkRevert(this)" oninput="autoResize(this)"></textarea>
+                <span class="print-only-inline custom-value-span" style="display: none !important;"></span>
+            `;
+            
+            apccCells.forEach(cell => { cell.innerHTML = apccHTML; });
+            toggleManualInstructions();
+        });
+
+        function getFormattedDate() {
+            const d = document.getElementById('dateInput').value;
+            if(!d) return "[DD-MM-YYYY]";
+            const parts = d.split('-'); 
+            return `${parts[2]}-${parts[1]}-${parts[0]}`; 
+        }
+
+        let originalTitle = document.title;
+        window.addEventListener('beforeprint', function() {
+            
+            const noteInput = document.getElementById('noteTextarea');
+            const noteTableWrapper = document.getElementById('noteTableWrapper');
+            const printNoteContent = document.getElementById('printNoteContent');
+            
+            printNoteContent.innerText = noteInput.value;
+            if (noteInput.value.trim() === "") noteTableWrapper.classList.add('hide-on-print');
+
+            const dateInput = document.getElementById('dateInput');
+            const printDateSpan = document.getElementById('printDateSpan');
+            printDateSpan.innerText = getFormattedDate();
+            dateInput.classList.add('hide-on-print'); 
+
+            const reqBySelect = document.getElementById('reqBySelect');
+            const reqByInput = document.getElementById('reqByInput');
+            const printReqBySpan = document.getElementById('printReqBySpan');
+            printReqBySpan.innerText = reqBySelect.value === 'Text' ? reqByInput.value : reqBySelect.value;
+            printReqBySpan.style.setProperty('display', 'inline-block', 'important');
+
+            const prodName = document.getElementById('productNameInput').value.trim() || "Product";
+            const trialType = document.getElementById('trialTypeSelect').value || "TrialType";
+            const displayDate = getFormattedDate();
+            
+            const refNumberDisplay = `Ref Number: ${prodName}_${displayDate}_${trialType}`;
+            document.getElementById('printRefTop').innerText = refNumberDisplay;
+            document.title = `TrialSheet_${prodName}_${displayDate}_${trialType}`;
+
+            document.querySelectorAll('.apcc-cell').forEach(cell => {
+                const select = cell.querySelector('.clean-select');
+                const textarea = cell.querySelector('textarea');
+                const span = cell.querySelector('.custom-value-span');
+                
+                select.classList.add('hide-on-print');
+
+                if (select.value === "APCC") {
+                    span.innerText = "As Per Confirmation Card";
+                    span.className = 'print-only-inline custom-value-span apcc-print-small';
+                    span.style.setProperty('display', 'inline-block', 'important');
+                } else if (select.value === "Value") {
+                    span.innerText = textarea.value;
+                    span.className = 'print-only-inline custom-value-span custom-text-bg';
+                    span.style.setProperty('display', 'inline-block', 'important');
+                }
+            });
+
+            document.querySelectorAll('.print-span-replace').forEach(span => {
+                const select = span.previousElementSibling;
+                select.classList.add('hide-on-print');
+                span.innerText = select.value ? select.options[select.selectedIndex].text : '';
+                span.style.setProperty('display', 'inline-block', 'important');
+            });
+        });
+
+        window.addEventListener('afterprint', function() {
+            document.getElementById('noteTableWrapper').classList.remove('hide-on-print');
+            document.getElementById('dateInput').classList.remove('hide-on-print');
+            document.getElementById('printReqBySpan').style.setProperty('display', 'none', 'important');
+            document.title = originalTitle;
+
+            document.querySelectorAll('.apcc-cell').forEach(cell => {
+                const select = cell.querySelector('.clean-select');
+                const span = cell.querySelector('.custom-value-span');
+                
+                select.classList.remove('hide-on-print');
+                span.style.setProperty('display', 'none', 'important');
+            });
+
+            document.querySelectorAll('.print-span-replace').forEach(span => {
+                const select = span.previousElementSibling;
+                select.classList.remove('hide-on-print');
+                span.style.setProperty('display', 'none', 'important');
+            });
+        });
+
+        function toggleReqBy(selectElement) {
+            if (selectElement.value === "Text") {
+                selectElement.style.display = "none";
+                let inputElement = selectElement.nextElementSibling.nextElementSibling; 
+                inputElement.style.display = "block";
+                inputElement.focus();
+            }
+        }
+
+        function checkReqByRevert(inputElement) {
+            if (inputElement.value.trim() === "") {
+                inputElement.style.display = "none";
+                let selectElement = inputElement.previousElementSibling.previousElementSibling;
+                selectElement.value = "";
+                selectElement.style.display = "block";
+            }
+        }
+
+        function toggleManualInstructions() {
+            const trialType = document.getElementById("trialTypeSelect").value;
+            const materialType = document.getElementById("materialTypeSelect").value;
+            const wrapper = document.getElementById("manualInstructionsWrapper");
+            
+            const meltshopTh = document.getElementById("meltshopTh");
+            const manualTh = document.getElementById("manualTh");
+            const manualLabels = document.querySelectorAll('.manual-label');
+            const manualValues = document.querySelectorAll('.manual-value');
+            const expandValues = document.querySelectorAll('.expand-value');
+            const extraLadleRow = document.getElementById("extraLadleRow");
+            
+            if (trialType === "Manual" && materialType === "Ductile Cast Iron") {
+                wrapper.style.display = "block";
+                manualTh.style.display = "table-cell";
+                meltshopTh.colSpan = 2;
+                extraLadleRow.style.display = "table-row";
+
+                manualLabels.forEach(el => el.style.display = "table-cell");
+                manualValues.forEach(el => el.style.display = "table-cell");
+                expandValues.forEach(el => el.colSpan = 1);
+            } else {
+                wrapper.style.display = "none";
+                document.getElementById("manualInstSelect").value = "APCC";
+                handleManualInstChange(); 
+                
+                manualTh.style.display = "none";
+                meltshopTh.colSpan = 4;
+                extraLadleRow.style.display = "none";
+
+                manualLabels.forEach(el => el.style.display = "none");
+                manualValues.forEach(el => el.style.display = "none");
+                expandValues.forEach(el => el.colSpan = 3);
+            }
+        }
+
+        function handleManualInstChange() {
+            const instValue = document.getElementById("manualInstSelect").value;
+            const ladleCells = document.querySelectorAll('td[data-group="ladle"]');
+            
+            ladleCells.forEach(cell => {
+                const selectEl = cell.querySelector('select');
+                const inputEl = cell.querySelector('textarea');
+                
+                if (instValue === "APCC") {
+                    selectEl.value = "APCC";
+                    selectEl.style.display = "block";
+                    selectEl.disabled = true; 
+                    inputEl.style.display = "none";
+                } else if (instValue === "Manual") {
+                    selectEl.value = "Value"; 
+                    selectEl.style.display = "none";
+                    selectEl.disabled = false;
+                    inputEl.style.display = "block"; 
+                }
+            });
+        }
+
+        function toggleApcc(selectElement) {
+            if (selectElement.value === "Value") {
+                selectElement.style.display = "none"; 
+                let inputElement = selectElement.nextElementSibling;
+                inputElement.style.display = "block"; 
+                inputElement.focus();
+            }
+        }
+
+        function checkRevert(inputElement) {
+            let selectElement = inputElement.previousElementSibling;
+            let parentTd = inputElement.closest('td');
+
+            if (parentTd && parentTd.getAttribute('data-group') === 'ladle') {
+                const masterControl = document.getElementById("manualInstSelect").value;
+                if (masterControl === "Manual") return; 
+            }
+
+            if (inputElement.value.trim() === "") {
+                inputElement.style.display = "none";
+                selectElement.value = "APCC"; 
+                selectElement.style.display = "block";
+            }
+        }
+    </script>
+</body>
+</html>

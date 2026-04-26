@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trial Report Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f9;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background-color: #45a049;
+        }
+
+        .image-uploads {
+            margin-top: 20px;
+        }
+
+        .image-uploads .image-group {
+            margin-bottom: 15px;
+        }
+
+        .add-image-btn {
+            margin-top: 10px;
+        }
+
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Trial Report Generator</h1>
+        <form id="reportForm">
+            <div class="form-group">
+                <label for="trialType">Trial Type:</label>
+                <select id="trialType" name="Trial Type">
+                    <option value="ProtoTrial">ProtoTrial</option>
+                    <option value="Trial">Trial</option>
+                    <option value="Pilot">Pilot</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="trialNumber">Trial Number:</label>
+                <select id="trialNumber" name="Trial Number">
+                    <script>
+                        for (let i = 1; i <= 100; i++) {
+                            document.write(`<option value="${i}">${i}</option>`);
+                        }
+                    </script>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="date">Today's Date:</label>
+                <input type="date" id="date" name="Date">
+            </div>
+
+            <div class="form-group">
+                <label for="productName">Product Name:</label>
+                <input type="text" id="productName" name="Product Name">
+            </div>
+
+            <div class="form-group">
+                <label for="itemCode">Item Code:</label>
+                <input type="text" id="itemCode" name="Item Code">
+            </div>
+
+            <div class="form-group">
+                <label for="dateOfTrial">Date of Trial:</label>
+                <input type="date" id="dateOfTrial" name="Date of Trial">
+            </div>
+
+            <div class="form-group">
+                <label for="heatNo">Heat No.:</label>
+                <select id="heatNo" name="Heat No.">
+                    <script>
+                        for (let i = 1; i <= 40; i++) {
+                            document.write(`<option value="${i}">${i}</option>`);
+                        }
+                    </script>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="usedMetal">Used Metal:</label>
+                <select id="usedMetal" name="Used Metal" onchange="handleUsedMetalChange()">
+                    <option value="IFB Crankcase">IFB Crankcase</option>
+                    <option value="IFB Crankshaft">IFB Crankshaft</option>
+                    <option value="Kappa Crankcase">Kappa Crankcase</option>
+                    <option value="Kappa Crankshaft">Kappa Crankshaft</option>
+                    <option value="Ductile Crankshaft">Ductile Crankshaft</option>
+                    <option value="Other">Other</option>
+                </select>
+                <input type="text" id="otherUsedMetal" name="Other Used Metal" style="display: none; margin-top: 10px;" placeholder="Enter other metal type">
+            </div>
+            
+
+            <div class="form-group">
+                <label for="numMolds">Number of Trialed Mold:</label>
+                <input type="number" id="numMolds" name="Number of Trialed Mold">
+            </div>
+
+            <div class="form-group">
+                <label for="numCavity">Number of Cavity:</label>
+                <input type="number" id="numCavity" name="Number of Cavity">
+            </div>
+
+            <div class="form-group">
+                <label for="pouringTemp">Pouring Temperature (&deg;C):</label>
+                <input type="number" id="pouringTemp" name="Pouring Temperature">
+            </div>
+
+            <div class="form-group">
+                <label for="acceptedProducts">Number of Accepted Products:</label>
+                <input type="number" id="acceptedProducts" name="Number of Accepted Products">
+            </div>
+
+            <div class="form-group">
+                <label for="rejectedProducts">Number of Rejected Products:</label>
+                <input type="number" id="rejectedProducts" name="Number of Rejected Products">
+            </div>
+
+            <div class="form-group">
+                <label for="trialHistory">Trial History:</label>
+                <textarea id="trialHistory" name="Trial History" rows="5" placeholder="Enter details about trial history"></textarea>
+            </div>
+
+            <div class="form-group image-uploads" id="imageUploads">
+                <label>Attach Images:</label>
+                <div class="image-group">
+                    <input type="file" name="images" class="image-input">
+                    <textarea name="imageDescription" rows="2" placeholder="Enter image description"></textarea>
+                </div>
+            </div>
+
+            <button type="button" class="btn add-image-btn" onclick="addImageInput()">Add Another Image</button>
+
+            <button type="button" class="btn" onclick="generatePDF()">Generate PDF</button>
+        </form>
+
+        <div class="footer">&copy; METAL CASTING PLANT, WALTON HI-TECH INDUSTRIES PLC</div>
+
+    </div>
+      
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+    <script>
+        function handleUsedMetalChange() { 
+            const usedMetalSelect = document.getElementById('usedMetal');
+            const otherUsedMetalInput = document.getElementById('otherUsedMetal');
+
+            if (usedMetalSelect.value === 'Other') {
+                otherUsedMetalInput.style.display = 'block';
+            } else {
+                otherUsedMetalInput.style.display = 'none';
+                otherUsedMetalInput.value = ''; // Clear the input when not in use
+            }
+        }
+
+        function addImageInput() {
+            const imageUploads = document.getElementById('imageUploads');
+            const newImageGroup = document.createElement('div');
+            newImageGroup.classList.add('image-group');
+
+            newImageGroup.innerHTML = `
+                <input type="file" name="images" class="image-input">
+                <textarea name="imageDescription" rows="2" placeholder="Enter image description"></textarea>
+            `;
+
+            imageUploads.appendChild(newImageGroup);
+        }
+
+        async function generatePDF() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    const pageHeight = doc.internal.pageSize.height;
+    const pageWidth = doc.internal.pageSize.width;
+
+    // Header
+    function addHeader() {
+        doc.setFontSize(16);
+        doc.setFont("times", "bold");
+        doc.text("TRIAL REPORT", pageWidth / 2, 10, { align: "center" });
+        doc.setLineWidth(0.5);
+        doc.line(10, 26, pageWidth - 10, 26);
+        doc.setFont("times", "normal");
+        doc.setFontSize(10);
+        doc.text("METAL CASTING PLANT", pageWidth / 2, 15, { align: "center" });
+        doc.text("R&I, COMPRESSOR, STEEL BUILDING-04", pageWidth / 2, 20, { align: "center" });
+        doc.setFontSize(11);
+        doc.text("WALTON HI-TECH INDUSTRIES LIMITED PLC", pageWidth / 2, 25, { align: "center" });
+    }
+
+    addHeader();
+
+    // Date and Reference No.
+    const date = document.getElementById('date').value;
+    const formattedDate = date ? new Date(date).toLocaleDateString('en-GB') : ""; // Format date as dd/mm/yyyy
+    let currentY = 30;
+    doc.text(`Date: ${formattedDate}`, 10, currentY);
+
+    // Generate Reference No.
+    const trialType = document.getElementById('trialType').value;
+    const trialNumber = document.getElementById('trialNumber').value;
+    const dateOfTrial = document.getElementById('dateOfTrial').value;
+    const fd = dateOfTrial ? new Date(dateOfTrial).toLocaleDateString('en-GB') : ""; // Format date as dd/mm/yyyy
+    const heatNo = document.getElementById('heatNo').value;
+    const referenceNo = `MCPRI_${trialType}${trialNumber}_${fd}_${heatNo}`;
+    doc.text(`Ref. No: ${referenceNo}`, pageWidth - 10, currentY, { align: "right" });
+    currentY += 10;
+
+    // Formatted Table
+    const headers = ["Field", "Value"];
+    const data = [];
+    const formData = new FormData(document.getElementById('reportForm'));
+    formData.forEach((value, key) => {
+        if (key === 'Pouring Temperature') {
+            // Append "°C" to Pouring Temperature value
+            data.push([key, `${value} °C`]);
+        } else if (key === 'Date of Trial'){
+            data.push([key,fd]);
+        } else if (key === 'Used Metal' && value === 'Other') {
+            const otherValue = formData.get('Other Used Metal');
+            data.push([key, otherValue || 'Other']);
+        } else if (key !== 'images' && key !== 'imageDescription' && key !== 'Date' && key !== 'Trial History' && key !== 'Date of Trial' && key !== 'Other Used Metal') {
+            data.push([key, value]);
+        }
+    });
+
+
+    // Calculate % of Rejection
+    const accepted = parseInt(document.getElementById('acceptedProducts').value) || 0;
+    const rejected = parseInt(document.getElementById('rejectedProducts').value) || 0;
+    const rejectionPercent = ((rejected / (accepted + rejected)) * 100).toFixed(2) + '%';
+
+    data.push(["% of Rejection", rejectionPercent]);
+
+    doc.autoTable({
+        head: [headers],
+        body: data,
+        startY: currentY,
+    });
+
+    currentY = doc.lastAutoTable.finalY + 10;
+
+    // Trial History Box
+    const trialHistory = document.getElementById('trialHistory').value;
+    if (trialHistory) {
+        const marginX = 10; // Margin from the left and right edges
+        const padding = 5; // Padding inside the box
+        const textWidth = pageWidth - 2 * marginX - 2 * padding; // Available width for text
+        const wrappedText = doc.splitTextToSize(trialHistory, textWidth);
+
+        const lineHeight = 5; // Approximate line height
+        const boxHeight = wrappedText.length * lineHeight + 2 * padding; // Total box height with padding
+
+        // Check if a new page is needed
+        if (currentY + boxHeight > pageHeight) {
+            doc.addPage();
+            addHeader();
+            currentY = 20;
+        }
+
+        // Draw the background box
+        doc.setFillColor(173, 216, 230); // Light blue color
+        doc.rect(marginX, currentY, pageWidth - 2 * marginX, boxHeight, 'F');
+
+        // Add the "Trial History" label
+        doc.setFontSize(12);
+        doc.setTextColor(53, 74, 74);
+        doc.text("Trial History:", marginX + padding, currentY + 6);
+
+        // Add the wrapped text inside the box with justification
+        doc.setFontSize(10);
+        doc.setTextColor(0, 0, 0);
+        let textY = currentY + 12;
+
+        wrappedText.forEach((line, index) => {
+            if (index === wrappedText.length - 1 || line.trim().endsWith('.')) {
+                // For the last line or a line ending with punctuation, align left
+                doc.text(line, marginX + padding, textY);
+            } else {
+                // Justify text
+                const words = line.split(' ');
+                const totalWordWidth = doc.getTextWidth(line.replace(/\s+/g, ''));
+                const spaceWidth = (textWidth - totalWordWidth) / (words.length - 1);
+
+                let currentX = marginX + padding;
+                words.forEach((word, i) => {
+                    doc.text(word, currentX, textY);
+                    if (i < words.length - 1) {
+                        currentX += doc.getTextWidth(word) + spaceWidth;
+                    }
+                });
+            }
+            textY += lineHeight; // Move to the next line
+        });
+
+        currentY += boxHeight + 5; // Update Y position after the box
+    }
+
+
+    // Add Image(s) to PDF
+const imageInputs = document.querySelectorAll('.image-input');
+const imagePromises = [];
+for (let i = 0; i < imageInputs.length; i++) {
+    const file = imageInputs[i].files[0];
+    const description = imageInputs[i].nextElementSibling.value;
+
+    if (file) {
+        const promise = new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const imgData = e.target.result;
+
+                // Check if space is sufficient on the current page
+                const imageHeight = 50; // Height of the image
+                const descriptionHeight = 5 * Math.ceil(doc.splitTextToSize(description, pageWidth - 80).length); // Approx height
+                const requiredHeight = Math.max(imageHeight, descriptionHeight);
+
+                if (currentY + requiredHeight > pageHeight) {
+                    doc.addPage();
+                    addHeader();
+                    currentY = 35;
+                }
+
+                // Add image to PDF
+                const imageX = 10;
+                doc.addImage(imgData, 'JPEG', imageX, currentY, 50, 50);
+
+                // Add justified description on the right side of the image
+                const descX = imageX + 60; // Right of the image
+                const availableWidth = pageWidth - descX - 10; // Space for description (accounting for margins)
+                const wrappedText = doc.splitTextToSize(description, availableWidth);
+
+                let textY = currentY+5; // Align text to the top of the image
+                const lineHeight = 5; // Approximate line height
+
+                wrappedText.forEach((line, index) => {
+                    if (index === wrappedText.length - 1 || line.trim().endsWith('.')) {
+                        // For the last line or lines ending with punctuation, align left
+                        doc.text(line, descX, textY);
+                    } else {
+                        // Justify text
+                        const words = line.split(' ');
+                        const totalWordWidth = doc.getTextWidth(line.replace(/\s+/g, ''));
+                        const spaceWidth = (availableWidth - totalWordWidth) / (words.length - 1);
+
+                        let currentX = descX;
+                        words.forEach((word, i) => {
+                            doc.text(word, currentX, textY);
+                            if (i < words.length - 1) {
+                                currentX += doc.getTextWidth(word) + spaceWidth;
+                            }
+                        });
+                    }
+                    textY += lineHeight; // Move to the next line
+                });
+
+                // Update currentY for the next content
+                currentY += requiredHeight + 10;
+
+                resolve();
+            };
+            reader.readAsDataURL(file);
+        });
+        imagePromises.push(promise);
+    }
+}
+
+
+
+    await Promise.all(imagePromises);
+
+    // Check if we need a new page for "Prepared By" and "Checked By"
+    if (currentY + 30 > pageHeight) {
+                doc.addPage();
+                addHeader();
+                currentY = 20;
+            }
+
+            // "Prepared By" and "Checked By" sections
+            doc.setFontSize(11);
+            doc.setFont("times", "bold");
+            doc.text("Prepared By", 55, pageHeight - 25, { align: "center" });
+            doc.text("Checked By", 155, pageHeight - 25, { align: "center" });
+            doc.setLineWidth(0.5);
+            doc.line(30, pageHeight - 30, 80, pageHeight - 30); // Line for Prepared By
+            doc.line(130, pageHeight - 30, 180, pageHeight - 30); // Line for Checked By
+
+    // Add page numbers (X out of Y pages)
+    const totalPages = doc.internal.pages.length;
+
+    for (let i = 1; i <= totalPages-1; i++) {
+        doc.setPage(i);
+        doc.setFontSize(10);
+        doc.text(`Page ${i} of ${totalPages-1}`, pageWidth - 20, pageHeight - 10, { align: "right" });
+    }
+
+    // Save the PDF
+    doc.save(`${referenceNo}.pdf`);
+
+}
+
+        const formData = new FormData();
+    </script>
+</body>
+</html>

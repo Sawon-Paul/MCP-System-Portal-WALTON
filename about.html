@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Profile - Sawon Paul</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f4c81; 
+            --surface: #ffffff;
+            --background: #f4f7f9;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --transition: all 0.3s ease;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body { 
+            font-family: 'Inter', system-ui, sans-serif; 
+            background-color: var(--background); 
+            color: var(--text-main); 
+            line-height: 1.6; 
+            display: flex; 
+            flex-direction: column; 
+            min-height: 100vh; 
+        }
+
+        /* Navigation Bar */
+        .navbar { 
+            background: var(--surface); 
+            border-bottom: 1px solid var(--border); 
+            padding: 1rem 5%; 
+            display: flex; 
+            align-items: center; 
+            position: sticky; 
+            top: 0; 
+            z-index: 100; 
+        }
+        
+        .back-link { 
+            text-decoration: none; 
+            color: var(--text-muted); 
+            font-weight: 500; 
+            display: flex; 
+            align-items: center; 
+            gap: 0.5rem; 
+            transition: var(--transition); 
+            padding: 0.5rem 0;
+        }
+        
+        .back-link:hover { color: var(--primary); }
+
+        /* Profile Container */
+        .profile-container { 
+            max-width: 900px; 
+            margin: 3rem auto 5rem; 
+            padding: 0 5%; 
+            width: 100%; 
+            flex-grow: 1; 
+        }
+        
+        /* Modern Profile Card */
+        .profile-card { 
+            background: var(--surface); 
+            border: 1px solid var(--border); 
+            border-radius: 20px; 
+            padding: 3.5rem 3rem; 
+            display: grid; 
+            grid-template-columns: 1fr 2.5fr; 
+            gap: 3.5rem; 
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.05); 
+        }
+
+        /* Sidebar: Avatar & Title */
+        .profile-sidebar { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            text-align: center; 
+            border-right: 1px solid var(--border); 
+            padding-right: 3.5rem; 
+        }
+        
+        .avatar { 
+            width: 140px; height: 140px; 
+            border-radius: 50%; 
+            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%); 
+            color: var(--primary); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 4rem; 
+            margin-bottom: 1.5rem; 
+            box-shadow: inset 0 0 0 4px white, 0 8px 16px rgba(0,0,0,0.1); 
+        }
+        
+        .profile-sidebar h1 { 
+            font-size: 1.75rem; 
+            color: #0f172a; 
+            margin-bottom: 0.25rem; 
+            font-weight: 700;
+        }
+        
+        .profile-sidebar h2 { 
+            font-size: 0.95rem; 
+            color: var(--text-muted); 
+            font-weight: 500; 
+            margin-bottom: 1.5rem; 
+        }
+        
+        .location-badge { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 0.5rem; 
+            padding: 0.5rem 1rem; 
+            background: var(--background); 
+            border-radius: 20px; 
+            font-size: 0.85rem; 
+            color: var(--text-main); 
+            font-weight: 600; 
+        }
+
+        /* Main Content Area */
+        .profile-content { 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+        }
+        
+        .section-title { 
+            font-size: 0.85rem; 
+            text-transform: uppercase; 
+            letter-spacing: 0.1em; 
+            color: var(--primary); 
+            font-weight: 700; 
+            margin-bottom: 1rem; 
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .bio { 
+            font-size: 1.05rem; 
+            color: var(--text-main); 
+            line-height: 1.8; 
+            margin-bottom: 2.5rem; 
+        }
+
+        .info-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 2rem; 
+        }
+        
+        .info-item h3 { 
+            font-size: 0.85rem; 
+            color: var(--text-muted); 
+            font-weight: 500; 
+            margin-bottom: 0.4rem; 
+        }
+        
+        .info-item p { 
+            font-size: 1rem; 
+            font-weight: 600; 
+            color: #0f172a; 
+        }
+
+        /* Technology Tags */
+        .tech-stack { 
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 0.5rem; 
+            margin-top: 0.5rem; 
+        }
+        
+        .tech-pill { 
+            background: rgba(15, 76, 129, 0.06); 
+            border: 1px solid rgba(15, 76, 129, 0.15); 
+            color: var(--primary); 
+            padding: 0.35rem 0.8rem; 
+            border-radius: 6px; 
+            font-size: 0.85rem; 
+            font-weight: 600; 
+        }
+
+        /* Footer */
+        footer { 
+            background: var(--surface); 
+            border-top: 1px solid var(--border); 
+            padding: 2rem 5%; 
+            text-align: center; 
+            color: var(--text-muted); 
+            font-size: 0.875rem; 
+            margin-top: auto; 
+        }
+
+        /* Responsive Layouts */
+        @media (max-width: 768px) {
+            .profile-card { 
+                grid-template-columns: 1fr; 
+                padding: 2.5rem 2rem; 
+                gap: 2.5rem; 
+            }
+            .profile-sidebar { 
+                border-right: none; 
+                padding-right: 0; 
+                border-bottom: 1px solid var(--border); 
+                padding-bottom: 2.5rem; 
+            }
+            .info-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="back-link">
+            <i class="fas fa-arrow-left"></i> Back to System
+        </a>
+    </nav>
+
+    <div class="profile-container">
+        <div class="profile-card">
+            
+            <div class="profile-sidebar">
+                <div class="avatar">
+                    <i class="fas fa-user-astronaut"></i>
+                </div>
+                <h1>Sawon Paul</h1>
+                <h2>Digital Creator & Developer</h2>
+                <div class="location-badge">
+                    <i class="fas fa-map-marker-alt"></i> Dhaka, Bangladesh
+                </div>
+            </div>
+
+            <div class="profile-content">
+                <div class="section-title">
+                    <i class="fas fa-info-circle"></i> About
+                </div>
+                <p class="bio">
+                    Specializing in intelligent, UI-focused management systems and applications. Currently deeply involved in Computer Vision AI research, focusing on pedestrian behavior detection and applying behavioral insights to improve user experiences.
+                </p>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <h3>Institution</h3>
+                        <p>BRAC University</p>
+                    </div>
+                    <div class="info-item">
+                        <h3>Research Focus</h3>
+                        <p>Computer Vision & AI Modeling</p>
+                    </div>
+                    <div class="info-item" style="grid-column: 1 / -1;">
+                        <h3>Technical Stack & Tools</h3>
+                        <div class="tech-stack">
+                            <span class="tech-pill">Python</span>
+                            <span class="tech-pill">OpenCV</span>
+                            <span class="tech-pill">YOLO</span>
+                            <span class="tech-pill">MediaPipe</span>
+                            <span class="tech-pill">HTML/CSS/JS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Developed by Sawon Paul
+    </footer>
+
+</body>
+</html>
